@@ -35,3 +35,87 @@ Com a aplicação em execução, faça uma requisição `GET` para a rota inicia
     "mensagem": "API de chamados em funcionamento"
   }
   ```
+
+## Endpoints de chamados
+
+| Método | Rota | Descrição | Status |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/chamados` | Cadastra um novo chamado em memória | `201 Created` |
+| `GET` | `/chamados` | Lista todos os chamados cadastrados | `200 OK` |
+| `GET` | `/chamados/{id}` | Consulta um chamado específico pelo identificador | `200 OK` (ou `404 Not Found`) |
+
+## Exemplo de cadastro e consulta pelo terminal
+> **Nota:** Os comandos abaixo seguem o padrão Bash (Linux, macOS, GitHub Codespaces ou Git Bash). No **Windows PowerShell**, utilize `curl.exe` em linha única com aspas escapadas (`\"`).
+
+### 1. Cadastrar um chamado (`POST /chamados`)
+
+**Requisição:**
+```bash
+curl -i -X POST http://localhost:5000/chamados \
+  -H "Content-Type: application/json" \
+  -d '{
+    "titulo": "Impressora sem conexão",
+    "descricao": "A impressora do laboratório não aparece na rede.",
+    "solicitante": "Ana",
+    "prioridade": "media"
+  }'
+```
+
+**Resposta esperada:**
+```bash
+{
+  "id": 1,
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media",
+  "status": "aberto"
+}
+```
+
+### 2. Listar todos os chamados (`GET /chamados`)
+
+**Requisição:**
+```bash
+curl -i http://localhost:5000/chamados
+```
+
+**Resposta esperada:**
+```bash
+[
+  {
+    "id": 1,
+    "titulo": "Impressora sem conexão",
+    "descricao": "A impressora do laboratório não aparece na rede.",
+    "solicitante": "Ana",
+    "prioridade": "media",
+    "status": "aberto"
+  }
+]
+```
+
+### 3. Consultar chamado por ID (`GET /chamados/{id}`)
+
+**Requisição:**
+```bash
+curl -i http://localhost:5000/chamados/1
+```
+
+**Resposta esperada quando encontrado:**
+```bash
+{
+  "id": 1,
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media",
+  "status": "aberto"
+}
+```
+
+**Resposta esperada quando não encontrado:**
+```bash
+{
+  "mensagem": "Chamado não encontrado"
+}
+```
